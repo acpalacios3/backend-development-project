@@ -1,6 +1,7 @@
 import 'dotenv/config'
 import express from 'express'
 import mongoose from "mongoose";
+import userRoutes from "./routes/userRoutes.js"
 
 import './config/connection.js'
 
@@ -9,6 +10,9 @@ const app = express();
 const PORT = process.env.PORT || 3001;
 
 app.use(express.json());
+
+// API Routes
+app.use("/api/users", userRoutes);
 
 
 app.get("/", (req, res) => {
