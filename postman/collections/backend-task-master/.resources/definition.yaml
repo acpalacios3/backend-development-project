@@ -3,3 +3,6 @@ variables:
   - key: json_web_token_0fax
     secret: true
     disabled: false
+  - key: json_web_token_1dvp
+    secret: true
+    disabled: false

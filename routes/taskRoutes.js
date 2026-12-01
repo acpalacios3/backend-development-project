@@ -130,5 +130,50 @@ router.put("/tasks/:id", async (req, res) => {
     }
 });
 
+// DELETE /api/tasks/:id - Delete a task
+router.delete("/tasks/:id", async (req, res) => {
+    try {
+        // find the task by ID
+        const task = await Task.findById(req.params.id);
+
+        // check if the task exists
+        if (!task) {
+            return res.status(404).json({
+                message: "Task not found."
+            });
+        }
+
+        // find the project that owns this task
+        const getproject = await Project.findById(task.project);
+
+        // check if the project exists
+        if (!getproject) {
+            return res.status(404).json({
+                message: "Project not found."
+            });
+        }
+
+        // check if the logged-in user owns the project
+        if (getproject.user.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "User is not authorized to delete this Task."
+            });
+        }
+
+        // Delete the task
+        await Task.findByIdAndDelete(req.params.id);
+
+        res.json({
+            message: "Task deleted successfully!"
+        });
+
+    } catch (err) {
+        console.error(err);
+        res.status(500).json({
+            message: err.message
+        });
+    }
+});
+
 
 export default router;

@@ -1,4 +1,19 @@
 $kind: http-request
-url: ""
-method: GET
+url: http://localhost:3001/api/tasks/6b0e26df20879d198330b8c8
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"title\": \"Task 1 API -update\",\r
+
+    \    \"description\": \"Update the task 1\",\r
+
+    \    \"status\": \"In Progress\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1dvp}}"
 order: 10000

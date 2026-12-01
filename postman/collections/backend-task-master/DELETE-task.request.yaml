@@ -1,0 +1,4 @@
+$kind: http-request
+url: http://localhost:3001/api/tasks/ID_DE_LA_TAREA
+method: DELETE
+order: 11000
