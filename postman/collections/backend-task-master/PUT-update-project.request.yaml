@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:3001/api/projects/6b0e13ab7b4e765a88926979
+method: PUT
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"My First Project Updated\",\r
+
+    \    \"description\": \"Updated My first project in PerScholas\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0fax}}"
+order: 6000

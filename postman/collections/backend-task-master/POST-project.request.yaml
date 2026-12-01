@@ -1,0 +1,17 @@
+$kind: http-request
+url: http://localhost:3001/api/projects
+method: POST
+body:
+  type: json
+  content: "{\r
+
+    \    \"name\": \"My First Project\",\r
+
+    \    \"description\": \"My first project in PerScholas\"\r
+
+    }"
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_0fax}}"
+order: 3000

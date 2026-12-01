@@ -1,7 +1,8 @@
 import 'dotenv/config'
 import express from 'express'
 import mongoose from "mongoose";
-import userRoutes from "./routes/userRoutes.js"
+import userRoutes from "./routes/userRoutes.js";
+import projectRoutes from "./routes/projectRoutes.js";
 
 import './config/connection.js'
 
@@ -13,6 +14,8 @@ app.use(express.json());
 
 // API Routes
 app.use("/api/users", userRoutes);
+app.use("/api/projects", projectRoutes);
+
 
 
 app.get("/", (req, res) => {
