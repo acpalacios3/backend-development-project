@@ -1,4 +1,8 @@
 $kind: http-request
-url: http://localhost:3001/api/tasks/ID_DE_LA_TAREA
+url: http://localhost:3001/api/tasks/6b0e26df20879d198330b8c8
 method: DELETE
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1dvp}}"
 order: 11000

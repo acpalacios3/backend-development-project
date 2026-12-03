@@ -1,4 +1,8 @@
 $kind: http-request
-url: ""
+url: http://localhost:3001/api/projects/6b0e13ab7b4e765a88926979/tasks
 method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{json_web_token_1dvp}}"
 order: 9000

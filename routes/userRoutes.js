@@ -29,10 +29,12 @@ router.post("/register", async (req, res) => {
       password,
     });
 
+    // generate a JWT
+        const token = signToken(user);
     
     // Return the token and user information
     res.status(201).json({
-     message:"User registered successfully!",
+     token,
       user: {
         _id: user._id,
         username: user.username,
